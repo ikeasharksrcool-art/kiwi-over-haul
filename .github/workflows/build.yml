@@ -9,8 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - run: cd "$(dirname "$(find . -name gradlew | head -n 1)")" && bash gradlew build
+      - run: unzip -o "$(ls *.zip | head -n 1)" && cd kiwioverhaul && bash gradlew build
       - uses: actions/upload-artifact@v5
         with:
           name: kiwi-mod
-          path: "**/build/libs/*.jar"
+          path: kiwioverhaul/build/libs/*.jar
